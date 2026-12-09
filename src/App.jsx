@@ -60,6 +60,7 @@ const CERTIFICATIONS = [
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedCert, setSelectedCert] = useState(null);
+  const [showHrGuide, setShowHrGuide] = useState(false);
 
   return (
     <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab !== 'certs' ? 'xl:h-screen xl:overflow-hidden' : ''}`}>
@@ -180,7 +181,7 @@ export default function App() {
               <div className="xl:col-span-7 space-y-3 2xl:space-y-3.5">
                 <div className="px-4 py-2 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-xs 2xl:text-sm text-zinc-300 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                  <span>Note: Clicking <strong className="text-emerald-300 font-medium">Try live demo</strong> switches tabs right inside this site—no external redirects.</span>
+                  <span>Note: Clicking <strong className="text-emerald-300 font-medium">Try live demo</strong> switches tabs right inside this site—no external redirects. New here? <button onClick={() => setShowHrGuide(true)} className="text-emerald-300 underline hover:text-emerald-200 font-medium cursor-pointer">Open the 30-second HR Quick Guide</button>.</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 2xl:gap-4">
                   <div className="p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-2.5">
@@ -357,6 +358,106 @@ export default function App() {
         )}
       </main>
 
+      {showHrGuide && (
+        <div
+          onClick={() => setShowHrGuide(false)}
+          className="fixed inset-0 z-50 bg-zinc-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-2xl w-full bg-zinc-900 border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/90">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                  <HelpCircle className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-zinc-100 text-base">Recruiter &amp; HR Quick Guide</h3>
+                  <p className="text-xs text-zinc-400">Plain-English walkthrough — no technical setup or files needed</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setShowHrGuide(false)}
+                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors cursor-pointer"
+                aria-label="Close HR Quick Guide"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 text-sm text-zinc-300 max-h-[78vh] overflow-y-auto">
+              <div className="p-3.5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-xs sm:text-sm text-zinc-300">
+                <strong className="text-emerald-300">Safe Navigation:</strong> Every tab and <span className="text-emerald-300 font-medium">Try live demo</span> button keeps you right inside this portfolio. Only <span className="text-zinc-100 font-medium">GitHub</span>, <span className="text-zinc-100 font-medium">LinkedIn</span>, and <span className="text-zinc-100 font-medium">Email</span> open external apps.
+              </div>
+
+              <div className="space-y-3">
+                <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-zinc-100">1. DocuForge AI — Automatic Privacy &amp; Data Cleaner</span>
+                    <button
+                      onClick={() => { setShowHrGuide(false); setActiveTab('docuforge'); }}
+                      className="text-xs text-emerald-400 hover:text-emerald-300 font-medium cursor-pointer"
+                    >
+                      Open tab →
+                    </button>
+                  </div>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    <strong className="text-zinc-200">What it does:</strong> Reads contracts or invoices, automatically hides private info (names, SSNs, bank accounts), and organizes key details cleanly.
+                  </p>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    <strong className="text-zinc-200">How to try it (2 clicks):</strong> Open the <span className="text-zinc-200">DocuForge AI</span> tab, leave the pre-loaded sample contract as-is (or click <span className="text-zinc-200">Invoice</span> / <span className="text-zinc-200">Statement</span> at top-right), and click the blue <span className="text-cyan-400 font-medium">Run Compliance Audit</span> button.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-zinc-100">2. ReserVibe AI — Smart Customer Support Assistant</span>
+                    <button
+                      onClick={() => { setShowHrGuide(false); setActiveTab('reservibe'); }}
+                      className="text-xs text-emerald-400 hover:text-emerald-300 font-medium cursor-pointer"
+                    >
+                      Open tab →
+                    </button>
+                  </div>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    <strong className="text-zinc-200">What it does:</strong> A customer service AI that checks real inventory, blocks double-bookings, and processes order refunds safely without making up answers.
+                  </p>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    <strong className="text-zinc-200">How to try it (1 click):</strong> Open the <span className="text-zinc-200">ReserVibe AI</span> tab and click any of the 3 sample scenario buttons above the chat box to watch it respond in real time.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800 space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-zinc-100">3. Certifications &amp; Work History</span>
+                    <button
+                      onClick={() => { setShowHrGuide(false); setActiveTab('certs'); }}
+                      className="text-xs text-emerald-400 hover:text-emerald-300 font-medium cursor-pointer"
+                    >
+                      Open tab →
+                    </button>
+                  </div>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    Click <span className="text-zinc-200">Certifications</span> in the top bar to inspect verified DeepLearning.AI, Udemy, and Straive award certificates (click any card to zoom in full-size).
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="px-6 py-3.5 border-t border-zinc-800 bg-zinc-900/90 flex items-center justify-between">
+              <span className="text-xs text-zinc-400">Questions? Reach out anytime at <span className="text-zinc-200">carloseugeneoco@gmail.com</span></span>
+              <button
+                onClick={() => setShowHrGuide(false)}
+                className="px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs transition-colors cursor-pointer"
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {selectedCert && (
         <div
           onClick={() => setSelectedCert(null)}
@@ -392,6 +493,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
