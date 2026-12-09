@@ -106,7 +106,7 @@ export default function DocuForgeDemo() {
     if (!auditResult?.entities_detected?.length) {
       return (
         <textarea
-          className="w-full h-full bg-slate-950/60 border border-slate-800/80 rounded-lg p-4 font-mono text-xs text-slate-300 resize-none focus:outline-none focus:border-cyan-500/50"
+          className="w-full flex-1 h-full bg-slate-950/60 border border-slate-800/80 rounded-lg p-4 font-mono text-xs text-slate-300 resize-none focus:outline-none focus:border-cyan-500/50"
           value={selectedText}
           onChange={(e) => setSelectedText(e.target.value)}
         />
@@ -118,7 +118,7 @@ export default function DocuForgeDemo() {
     const parts = selectedText.split(regex);
 
     return (
-      <div className="w-full h-full bg-slate-950/60 border border-slate-800/80 rounded-lg p-4 font-mono text-xs text-slate-300 overflow-y-auto whitespace-pre-wrap leading-relaxed">
+      <div className="w-full flex-1 h-full bg-slate-950/60 border border-slate-800/80 rounded-lg p-4 font-mono text-xs text-slate-300 overflow-y-auto whitespace-pre-wrap leading-relaxed">
         {parts.map((part, i) => {
           const match = auditResult.entities_detected.find(
             e => e.original_text.toLowerCase() === part.toLowerCase()
@@ -145,7 +145,7 @@ export default function DocuForgeDemo() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] lg:min-h-0 lg:h-full lg:overflow-hidden w-full bg-zinc-950 text-slate-100 flex flex-col px-6 sm:px-10 lg:px-14 2xl:px-20 py-4">
+    <div className="min-h-[calc(100vh-5rem)] xl:min-h-0 xl:h-full xl:overflow-hidden w-full bg-zinc-950 text-slate-100 flex flex-col px-6 sm:px-10 lg:px-14 2xl:px-20 py-4">
       {/* Header */}
       <header className="flex flex-wrap justify-between items-center gap-4 pb-4 border-b border-slate-800 w-full">
         <div>
@@ -183,9 +183,9 @@ export default function DocuForgeDemo() {
       </header>
 
       {/* Split-Screen Workspace */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 w-full min-h-0 lg:overflow-hidden">
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 xl:grid-rows-[minmax(0,1fr)] gap-6 mt-4 w-full min-h-0 xl:overflow-hidden">
         {/* Left Panel: Document View */}
-        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl lg:h-full min-h-0">
+        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-[420px] xl:min-h-0 xl:h-full">
           <div className="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" /> Source Document View
@@ -198,13 +198,13 @@ export default function DocuForgeDemo() {
               {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : "Run Compliance Audit"}
             </button>
           </div>
-          <div className="flex-1 p-4 min-h-0 overflow-y-auto">
+          <div className="flex-1 p-4 min-h-0 flex flex-col overflow-y-auto">
             {renderHighlightedDocument()}
           </div>
         </section>
 
         {/* Right Panel: Audit Logs & Output */}
-        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl lg:h-full min-h-0">
+        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-[420px] xl:min-h-0 xl:h-full">
           <div className="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-amber-400" /> Compliance & Structured Extraction
@@ -334,4 +334,5 @@ export default function DocuForgeDemo() {
     </div>
   );
 }
+
 
