@@ -103,10 +103,10 @@ export default function App() {
 
       <main className="flex-1 w-full">
         {activeTab === 'overview' && (
-          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-10 lg:py-14 2xl:py-16">
+          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-8 lg:py-10 xl:min-h-[calc(100vh-8.5rem)] flex flex-col justify-center">
             <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 2xl:gap-16 items-start">
               {/* LEFT COLUMN: Stacked Hero Intro & Action Buttons */}
-              <section className="xl:col-span-5 xl:sticky xl:top-28 space-y-6 lg:space-y-8">
+              <section className="xl:col-span-5 xl:sticky xl:top-28 space-y-4 lg:space-y-5">
                 <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm 2xl:text-base font-mono">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                   Open to Software &amp; Applied AI Engineering Roles
@@ -172,10 +172,10 @@ export default function App() {
               </section>
 
               {/* RIGHT COLUMN: Project Cards + Stack & Experience */}
-              <div className="xl:col-span-7 space-y-6 lg:space-y-8">
+              <div className="xl:col-span-7 space-y-4 lg:space-y-5">
                 {/* Top Row: Featured Live AI Demos */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE INTERACTIVE DEMO</span>
@@ -194,7 +194,7 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE REACT AGENT</span>
@@ -215,7 +215,7 @@ export default function App() {
                 </div>
 
                 {/* Middle Row: CoreDesk AI Workflow Card */}
-                <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex items-center gap-2.5">
                       <Workflow className="w-5 h-5 text-emerald-400" />
@@ -235,7 +235,7 @@ export default function App() {
 
                 {/* Bottom Row: Technical Stack & Experience */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
                       <Cpu className="w-5 h-5 text-emerald-400" />
                       Technical Stack
@@ -256,7 +256,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
                       <Database className="w-5 h-5 text-emerald-400" />
                       Experience
@@ -329,7 +329,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="w-full border-t border-zinc-900 py-6 lg:py-8 px-6 text-center text-xs lg:text-sm text-zinc-500">
+      <footer className="w-full border-t border-zinc-900 py-3.5 px-6 text-center text-xs lg:text-sm text-zinc-500">
         Carlos Eugene Oco • Built with React, Tailwind CSS, FastAPI &amp; Groq
       </footer>
     </div>
