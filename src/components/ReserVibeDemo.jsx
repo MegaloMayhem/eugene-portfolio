@@ -382,7 +382,7 @@ export default function ReserVibeDemo() {
               <div className="bg-zinc-950/70 border border-zinc-800/90 rounded-lg p-3">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5 mb-2">
                   <Cpu className="w-3.5 h-3.5 text-amber-400" />
-                  ReAct Execution Trace (Thought â†’ Action â†’ Observation)
+                  ReAct Execution Trace (Thought → Action → Observation)
                 </span>
                 {traces.length === 0 ? (
                   <p className="text-xs text-zinc-500 font-mono">
