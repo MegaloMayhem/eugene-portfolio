@@ -193,7 +193,7 @@ export default function ReserVibeDemo() {
               </span>
             </div>
             <p className="text-xs text-zinc-400 mt-0.5">
-              Autonomous E-Commerce & Reservation Action Agent â€¢ Real-Time SQLite Mutation & Auth Inspector
+              Autonomous E-Commerce & Reservation Action Agent • Real-Time SQLite Mutation & Auth Inspector
             </p>
           </div>
 
