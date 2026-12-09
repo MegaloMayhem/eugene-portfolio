@@ -62,7 +62,7 @@ export default function App() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab === 'overview' ? 'xl:h-screen xl:overflow-hidden' : ''}`}>
+    <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab === 'overview' ? 'xl:min-h-screen' : ''}`}>
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
         <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 h-18 lg:h-20 2xl:h-24 flex items-center justify-between gap-4">
           <button
@@ -177,9 +177,9 @@ export default function App() {
                 </div>
               </section>
 
-              <div className="xl:col-span-7 space-y-3.5 2xl:space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+              <div className="xl:col-span-7 space-y-3 2xl:space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 2xl:gap-5">
+                  <div className="p-3.5 lg:p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE INTERACTIVE DEMO</span>
@@ -198,7 +198,7 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                  <div className="p-3.5 lg:p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE REACT AGENT</span>
@@ -218,7 +218,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-3.5 lg:p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex items-center gap-2.5">
                       <Workflow className="w-5 h-5 text-emerald-400" />
@@ -236,13 +236,13 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 2xl:gap-5">
+                  <div className="p-3.5 lg:p-4 2xl:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
                       <Cpu className="w-5 h-5 text-emerald-400" />
                       Technical Stack
                     </h2>
-                    <div className="space-y-3.5 text-sm 2xl:text-base">
+                    <div className="space-y-2 2xl:space-y-3 text-xs lg:text-sm 2xl:text-base">
                       <div>
                         <span className="text-zinc-400 font-medium">AI &amp; Orchestration: </span>
                         <span className="text-zinc-200">Groq API, LangChain, RAG, ReAct Tool-Calling, Prompt &amp; Schema Engineering</span>
@@ -258,12 +258,12 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                  <div className="p-3.5 lg:p-4 2xl:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
                       <Database className="w-5 h-5 text-emerald-400" />
                       Experience
                     </h2>
-                    <div className="space-y-4 text-sm 2xl:text-base">
+                    <div className="space-y-2.5 2xl:space-y-3.5 text-xs lg:text-sm 2xl:text-base">
                       <div>
                         <div className="font-medium text-zinc-100">Software Engineer — Straive (SPI Global)</div>
                         <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Oct 2024 – Present</div>
@@ -390,5 +390,6 @@ export default function App() {
     </div>
   );
 }
+
 
 
