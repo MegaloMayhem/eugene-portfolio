@@ -179,7 +179,7 @@ export default function ReserVibeDemo() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-5rem)] xl:h-[calc(100vh-5rem)] w-full bg-zinc-950 text-zinc-100 flex flex-col justify-between px-6 sm:px-10 lg:px-14 2xl:px-20 py-4">
+    <div className="min-h-[calc(100vh-5rem)] lg:min-h-0 lg:h-full lg:overflow-hidden w-full bg-zinc-950 text-zinc-100 flex flex-col justify-between px-6 sm:px-10 lg:px-14 2xl:px-20 py-4">
       <div className="w-full flex flex-col gap-4 flex-1 min-h-0">
         {/* TOP BAR */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800/80 pb-4">

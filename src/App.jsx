@@ -62,7 +62,7 @@ export default function App() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col">
+    <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab !== 'certs' ? 'lg:h-screen lg:overflow-hidden' : ''}`}>
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
         <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 h-16 lg:h-18 2xl:h-20 flex items-center justify-between gap-4">
           <button
@@ -108,7 +108,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 w-full flex flex-col">
+      <main className="flex-1 min-h-0 w-full flex flex-col">
         {activeTab === 'overview' && (
           <div className="w-full flex-1 px-6 sm:px-10 lg:px-14 2xl:px-20 py-5 lg:py-6 flex items-center">
             <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 2xl:gap-14 items-center">
