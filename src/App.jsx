@@ -62,7 +62,7 @@ export default function App() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col">
+    <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab === 'overview' ? 'xl:h-screen xl:overflow-hidden' : ''}`}>
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
         <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 h-18 lg:h-20 2xl:h-24 flex items-center justify-between gap-4">
           <button
@@ -110,7 +110,7 @@ export default function App() {
 
       <main className="flex-1 w-full">
         {activeTab === 'overview' && (
-          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-8 lg:py-10 xl:min-h-[calc(100vh-8.5rem)] flex flex-col justify-center">
+          <div className="w-full flex-1 px-6 sm:px-10 lg:px-14 2xl:px-20 py-6 xl:py-4 flex flex-col justify-center">
             <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 2xl:gap-16 items-start">
               <section className="xl:col-span-5 xl:sticky xl:top-28 space-y-4 lg:space-y-5">
                 <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm 2xl:text-base font-mono">
@@ -177,9 +177,9 @@ export default function App() {
                 </div>
               </section>
 
-              <div className="xl:col-span-7 space-y-4 lg:space-y-5">
+              <div className="xl:col-span-7 space-y-3.5 2xl:space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE INTERACTIVE DEMO</span>
@@ -198,7 +198,7 @@ export default function App() {
                     </button>
                   </div>
 
-                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE REACT AGENT</span>
@@ -218,7 +218,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex items-center gap-2.5">
                       <Workflow className="w-5 h-5 text-emerald-400" />
@@ -237,7 +237,7 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
                       <Cpu className="w-5 h-5 text-emerald-400" />
                       Technical Stack
@@ -258,7 +258,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                  <div className="p-4 lg:p-5 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
                       <Database className="w-5 h-5 text-emerald-400" />
                       Experience
@@ -386,10 +386,9 @@ export default function App() {
         </div>
       )}
 
-      <footer className="w-full border-t border-zinc-900 py-3.5 px-6 text-center text-xs lg:text-sm text-zinc-500">
-        Carlos Eugene Oco • Built with React, Tailwind CSS, FastAPI &amp; Groq
-      </footer>
+      
     </div>
   );
 }
+
 
