@@ -105,7 +105,6 @@ export default function App() {
         {activeTab === 'overview' && (
           <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-8 lg:py-10 xl:min-h-[calc(100vh-8.5rem)] flex flex-col justify-center">
             <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 2xl:gap-16 items-start">
-              {/* LEFT COLUMN: Stacked Hero Intro & Action Buttons */}
               <section className="xl:col-span-5 xl:sticky xl:top-28 space-y-4 lg:space-y-5">
                 <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm 2xl:text-base font-mono">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -171,9 +170,7 @@ export default function App() {
                 </div>
               </section>
 
-              {/* RIGHT COLUMN: Project Cards + Stack & Experience */}
               <div className="xl:col-span-7 space-y-4 lg:space-y-5">
-                {/* Top Row: Featured Live AI Demos */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
@@ -214,7 +211,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Middle Row: CoreDesk AI Workflow Card */}
                 <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-2 max-w-3xl">
                     <div className="flex items-center gap-2.5">
@@ -233,7 +229,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Bottom Row: Technical Stack & Experience */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
@@ -258,27 +253,26 @@ export default function App() {
 
                   <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
-                                        <Database className="w-5 h-5 text-emerald-400" />
-                  Experience
-                </h2>
-                <div className="space-y-4 text-sm lg:text-base">
-                  <div>
-                    <div className="font-medium text-zinc-100">Software Engineer — Straive (SPI Global)</div>
-                    <div className="text-xs lg:text-sm text-zinc-400 mb-1">Oct 2024 – Present</div>
-                    <p className="text-zinc-400 text-xs lg:text-sm leading-relaxed">
-                      Develop and maintain Perl and Python extraction/transformation scripts for XSLT, XML, and structured client datasets within Linux server environments.
-                    </p>
+                      <Database className="w-5 h-5 text-emerald-400" />
+                      Experience
+                    </h2>
+                    <div className="space-y-4 text-sm 2xl:text-base">
+                      <div>
+                        <div className="font-medium text-zinc-100">Software Engineer — Straive (SPI Global)</div>
+                        <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Oct 2024 – Present</div>
+                        <p className="text-zinc-400 text-xs 2xl:text-sm leading-relaxed">
+                          Develop and maintain Perl and Python extraction/transformation scripts for XSLT, XML, and structured client datasets within Linux server environments.
+                        </p>
+                      </div>
+                      <div>
+                        <div className="font-medium text-zinc-100">Software Developer Intern — Toyota Marilao</div>
+                        <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Feb 2024 – May 2024</div>
+                        <p className="text-zinc-400 text-xs 2xl:text-sm leading-relaxed">
+                          Built a PHP service department system (BP EJCB) and an MIS inventory tracking system, alongside IT infrastructure troubleshooting.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <div className="font-medium text-zinc-100">Software Developer Intern — Toyota Marilao</div>
-                    <div className="text-xs lg:text-sm text-zinc-400 mb-1">Feb 2024 – May 2024</div>
-                    <p className="text-zinc-400 text-xs lg:text-sm leading-relaxed">
-                      Built a PHP service department system (BP EJCB) and an MIS inventory tracking system, alongside IT infrastructure troubleshooting.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
                 </div>
               </div>
             </div>
@@ -336,5 +330,3 @@ export default function App() {
     </div>
   );
 }
-
-
