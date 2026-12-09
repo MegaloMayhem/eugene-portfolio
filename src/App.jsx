@@ -57,7 +57,7 @@ export default function App() {
   return (
     <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col">
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
-        <div className="w-full px-6 sm:px-10 lg:px-16 2xl:px-24 h-18 lg:h-20 2xl:h-24 flex items-center justify-between gap-4">
+        <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 h-18 lg:h-20 2xl:h-24 flex items-center justify-between gap-4">
           <button
             onClick={() => setActiveTab('overview')}
             className="flex items-center gap-3.5 text-left group"
@@ -103,167 +103,184 @@ export default function App() {
 
       <main className="flex-1 w-full">
         {activeTab === 'overview' && (
-          <div className="w-full px-6 sm:px-10 lg:px-16 2xl:px-24 py-12 lg:py-16 2xl:py-20 space-y-14 lg:space-y-20">
-            <section className="w-full space-y-6 lg:space-y-8">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm lg:text-base font-mono">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                Open to Software &amp; Applied AI Engineering Roles
-              </div>
-
-              <div className="space-y-2 sm:space-y-3">
-                <p className="text-[clamp(2rem,3.2vw,4rem)] font-semibold tracking-tight text-zinc-300 leading-tight">
-                  Hi,
-                </p>
-                <h1 className="text-[clamp(3.25rem,5.8vw,7.5rem)] font-bold tracking-tight text-zinc-100 leading-[1.05]">
-                  I&apos;m <span className="text-emerald-400">Eugene.</span>
-                </h1>
-                <p className="text-[clamp(1.5rem,2.6vw,3.25rem)] font-semibold tracking-tight text-zinc-200 leading-snug pt-2">
-                  I&apos;m a Software Engineer building deterministic data pipelines &amp; production AI agents.
-                </p>
-              </div>
-
-              <p className="text-zinc-400 text-[clamp(1rem,1.2vw,1.65rem)] max-w-6xl leading-relaxed">
-                Specializing in automated data extraction, structured XML/JSON transformation, and reliable LLM systems. Currently developing client data pipelines at Straive while shipping full-stack Applied AI systems backed by FastAPI, Groq, and React.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 lg:gap-4 pt-3">
-                <button
-                  onClick={() => setActiveTab('docuforge')}
-                  className="px-6 py-3.5 lg:px-7 lg:py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm lg:text-lg transition-colors flex items-center gap-2.5"
-                >
-                  <FileSearch className="w-5 h-5" />
-                  Launch DocuForge Demo
-                </button>
-                <button
-                  onClick={() => setActiveTab('reservibe')}
-                  className="px-6 py-3.5 lg:px-7 lg:py-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-medium text-sm lg:text-lg transition-colors flex items-center gap-2.5"
-                >
-                  <Bot className="w-5 h-5 text-emerald-400" />
-                  Launch ReserVibe Agent
-                </button>
-                <a
-                  href="https://github.com/MegaloMayhem"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-3.5 lg:px-6 lg:py-4 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm lg:text-lg flex items-center gap-2.5 transition-colors"
-                >
-                  <GitBranch className="w-5 h-5" />
-                  GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/eugene-oco-07a037264/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-3.5 lg:px-6 lg:py-4 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm lg:text-lg flex items-center gap-2.5 transition-colors"
-                >
-                  <Briefcase className="w-5 h-5" />
-                  LinkedIn
-                </a>
-                <a
-                  href="mailto:carloseugeneoco@gmail.com"
-                  className="px-5 py-3.5 lg:px-6 lg:py-4 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm lg:text-lg flex items-center gap-2.5 transition-colors"
-                >
-                  <Mail className="w-5 h-5" />
-                  Email
-                </a>
-              </div>
-            </section>
-
-            <section className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-              <div className="p-7 lg:p-9 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs lg:text-sm font-mono text-emerald-400">LIVE INTERACTIVE DEMO</span>
-                  <FileSearch className="w-5 h-5 text-zinc-400" />
+          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-10 lg:py-14 2xl:py-16">
+            <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-10 xl:gap-12 2xl:gap-16 items-start">
+              {/* LEFT COLUMN: Stacked Hero Intro & Action Buttons */}
+              <section className="xl:col-span-5 xl:sticky xl:top-28 space-y-6 lg:space-y-8">
+                <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm 2xl:text-base font-mono">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Open to Software &amp; Applied AI Engineering Roles
                 </div>
-                <h3 className="text-xl lg:text-2xl font-semibold text-zinc-100">DocuForge AI</h3>
-                <p className="text-sm lg:text-lg text-zinc-400 leading-relaxed">
-                  Document ingestion, PII redaction, and schema-validated JSON/XML extraction combining deterministic parsing with LLM auditing.
-                </p>
-                <button
-                  onClick={() => setActiveTab('docuforge')}
-                  className="text-sm lg:text-base font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-2"
-                >
-                  Try live demo <ExternalLink className="w-4 h-4" />
-                </button>
-              </div>
 
-              <div className="p-7 lg:p-9 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs lg:text-sm font-mono text-emerald-400">LIVE REACT AGENT</span>
-                  <Bot className="w-5 h-5 text-zinc-400" />
+                <div className="space-y-2 sm:space-y-3">
+                  <p className="text-[clamp(1.75rem,2.4vw,3.25rem)] font-semibold tracking-tight text-zinc-300 leading-tight">
+                    Hi,
+                  </p>
+                  <h1 className="text-[clamp(3rem,4.8vw,6.25rem)] font-bold tracking-tight text-zinc-100 leading-[1.03]">
+                    I&apos;m <span className="text-emerald-400">Eugene.</span>
+                  </h1>
+                  <p className="text-[clamp(1.35rem,1.85vw,2.35rem)] font-semibold tracking-tight text-zinc-200 leading-snug pt-2">
+                    I&apos;m a Software Engineer building deterministic data pipelines &amp; production AI agents.
+                  </p>
                 </div>
-                <h3 className="text-xl lg:text-2xl font-semibold text-zinc-100">ReserVibe AI</h3>
-                <p className="text-sm lg:text-lg text-zinc-400 leading-relaxed">
-                  Autonomous transactional support agent using a ReAct loop, FastAPI, SQLite ACID guardrails, and Groq tool-calling.
-                </p>
-                <button
-                  onClick={() => setActiveTab('reservibe')}
-                  className="text-sm lg:text-base font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-2"
-                >
-                  Try live demo <ExternalLink className="w-4 h-4" />
-                </button>
-              </div>
 
-              <div className="p-7 lg:p-9 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs lg:text-sm font-mono text-zinc-400">WORKFLOW AUTOMATION</span>
-                  <Workflow className="w-5 h-5 text-zinc-400" />
+                <p className="text-zinc-400 text-[clamp(1rem,1.05vw,1.35rem)] leading-relaxed">
+                  Specializing in automated data extraction, structured XML/JSON transformation, and reliable LLM systems. Currently developing client data pipelines at Straive while shipping full-stack Applied AI systems backed by FastAPI, Groq, and React.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 2xl:gap-3.5 pt-2">
+                  <button
+                    onClick={() => setActiveTab('docuforge')}
+                    className="px-5 py-3 2xl:px-6 2xl:py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm 2xl:text-base transition-colors flex items-center gap-2"
+                  >
+                    <FileSearch className="w-4 h-4 2xl:w-5 2xl:h-5" />
+                    Launch DocuForge Demo
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('reservibe')}
+                    className="px-5 py-3 2xl:px-6 2xl:py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-medium text-sm 2xl:text-base transition-colors flex items-center gap-2"
+                  >
+                    <Bot className="w-4 h-4 2xl:w-5 2xl:h-5 text-emerald-400" />
+                    Launch ReserVibe Agent
+                  </button>
+                  <a
+                    href="https://github.com/MegaloMayhem"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-4 py-3 2xl:px-5 2xl:py-3.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm 2xl:text-base flex items-center gap-2 transition-colors"
+                  >
+                    <GitBranch className="w-4 h-4 2xl:w-5 2xl:h-5" />
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/eugene-oco-07a037264/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-4 py-3 2xl:px-5 2xl:py-3.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm 2xl:text-base flex items-center gap-2 transition-colors"
+                  >
+                    <Briefcase className="w-4 h-4 2xl:w-5 2xl:h-5" />
+                    LinkedIn
+                  </a>
+                  <a
+                    href="mailto:carloseugeneoco@gmail.com"
+                    className="px-4 py-3 2xl:px-5 2xl:py-3.5 rounded-xl bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm 2xl:text-base flex items-center gap-2 transition-colors"
+                  >
+                    <Mail className="w-4 h-4 2xl:w-5 2xl:h-5" />
+                    Email
+                  </a>
                 </div>
-                <h3 className="text-xl lg:text-2xl font-semibold text-zinc-100">CoreDesk AI</h3>
-                <p className="text-sm lg:text-lg text-zinc-400 leading-relaxed">
-                  Slack-integrated enterprise operations bot powered by self-hosted n8n in Docker, webhook routing, and LLM intent classification.
-                </p>
-                <span className="text-xs lg:text-sm font-mono text-zinc-500 inline-block pt-2">
-                  Docker • n8n • Slack API
-                </span>
-              </div>
-            </section>
+              </section>
 
-            <section className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              <div className="p-7 lg:p-9 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-5">
-                <h2 className="text-lg lg:text-2xl font-semibold text-zinc-100 flex items-center gap-2.5">
-                  <Cpu className="w-5 h-5 lg:w-6 lg:h-6 text-emerald-400" />
-                  Technical Stack
-                </h2>
-                <div className="space-y-4 text-sm lg:text-lg">
-                  <div>
-                    <span className="text-zinc-400 font-medium">AI &amp; Orchestration: </span>
-                    <span className="text-zinc-200">Groq API, LangChain, RAG, ReAct Tool-Calling, Prompt &amp; Schema Engineering</span>
+              {/* RIGHT COLUMN: Project Cards + Stack & Experience */}
+              <div className="xl:col-span-7 space-y-6 lg:space-y-8">
+                {/* Top Row: Featured Live AI Demos */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE INTERACTIVE DEMO</span>
+                        <FileSearch className="w-5 h-5 text-zinc-400" />
+                      </div>
+                      <h3 className="text-xl 2xl:text-2xl font-semibold text-zinc-100">DocuForge AI</h3>
+                      <p className="text-sm 2xl:text-base text-zinc-400 leading-relaxed">
+                        Document ingestion, PII redaction, and schema-validated JSON/XML extraction combining deterministic parsing with LLM auditing.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setActiveTab('docuforge')}
+                      className="text-sm 2xl:text-base font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-2"
+                    >
+                      Try live demo <ExternalLink className="w-4 h-4" />
+                    </button>
                   </div>
-                  <div>
-                    <span className="text-zinc-400 font-medium">Backend &amp; Data: </span>
-                    <span className="text-zinc-200">Python 3.12, FastAPI, Pydantic, Flask, Perl, XSLT, Regex, SQLite, Linux/UNIX Shell</span>
-                  </div>
-                  <div>
-                    <span className="text-zinc-400 font-medium">Frontend &amp; Infra: </span>
-                    <span className="text-zinc-200">React, Vite, Tailwind CSS, Docker, n8n, Git, Render, Vercel</span>
+
+                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs 2xl:text-sm font-mono text-emerald-400">LIVE REACT AGENT</span>
+                        <Bot className="w-5 h-5 text-zinc-400" />
+                      </div>
+                      <h3 className="text-xl 2xl:text-2xl font-semibold text-zinc-100">ReserVibe AI</h3>
+                      <p className="text-sm 2xl:text-base text-zinc-400 leading-relaxed">
+                        Autonomous transactional support agent using a ReAct loop, FastAPI, SQLite ACID guardrails, and Groq tool-calling.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setActiveTab('reservibe')}
+                      className="text-sm 2xl:text-base font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-2"
+                    >
+                      Try live demo <ExternalLink className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
-              </div>
 
-              <div className="p-7 lg:p-9 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-5">
-                <h2 className="text-lg lg:text-2xl font-semibold text-zinc-100 flex items-center gap-2.5">
-                  <Database className="w-5 h-5 lg:w-6 lg:h-6 text-emerald-400" />
-                  Experience
-                </h2>
-                <div className="space-y-5 text-sm lg:text-lg">
-                  <div>
-                    <div className="font-medium text-zinc-100">Software Engineer — Straive</div>
-                    <div className="text-xs lg:text-sm text-zinc-400 mb-1.5">Data Collection &amp; Conversion Engineering</div>
-                    <p className="text-zinc-400 text-xs lg:text-base leading-relaxed">
-                      Develop and maintain automated extraction pipelines, Perl/Python parsing scripts, XSLT transformations, and Linux workflows for structured enterprise datasets.
+                {/* Middle Row: CoreDesk AI Workflow Card */}
+                <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-2 max-w-3xl">
+                    <div className="flex items-center gap-2.5">
+                      <Workflow className="w-5 h-5 text-emerald-400" />
+                      <span className="text-xs 2xl:text-sm font-mono text-zinc-400">WORKFLOW AUTOMATION</span>
+                    </div>
+                    <h3 className="text-xl 2xl:text-2xl font-semibold text-zinc-100">CoreDesk AI</h3>
+                    <p className="text-sm 2xl:text-base text-zinc-400 leading-relaxed">
+                      Slack-integrated enterprise operations bot powered by self-hosted n8n in Docker, webhook routing, and LLM intent classification.
                     </p>
                   </div>
-                  <div>
-                    <div className="font-medium text-zinc-100">Junior Developer (Contractor) — Panoptik Global</div>
-                    <div className="text-xs lg:text-sm text-zinc-400 mb-1.5">Full-Stack &amp; AI-Assisted Internal Tools</div>
-                    <p className="text-zinc-400 text-xs lg:text-base leading-relaxed">
-                      Built and maintained internal web applications for AMS Internal Solutions using React and Flask.
-                    </p>
+                  <div className="shrink-0">
+                    <span className="inline-block px-3.5 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs 2xl:text-sm font-mono text-zinc-400">
+                      Docker • n8n • Slack API
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom Row: Technical Stack & Experience */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                    <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
+                      <Cpu className="w-5 h-5 text-emerald-400" />
+                      Technical Stack
+                    </h2>
+                    <div className="space-y-3.5 text-sm 2xl:text-base">
+                      <div>
+                        <span className="text-zinc-400 font-medium">AI &amp; Orchestration: </span>
+                        <span className="text-zinc-200">Groq API, LangChain, RAG, ReAct Tool-Calling, Prompt &amp; Schema Engineering</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-400 font-medium">Backend &amp; Data: </span>
+                        <span className="text-zinc-200">Python 3.12, FastAPI, Pydantic, Flask, Perl, XSLT, Regex, SQLite, Linux/UNIX Shell</span>
+                      </div>
+                      <div>
+                        <span className="text-zinc-400 font-medium">Frontend &amp; Infra: </span>
+                        <span className="text-zinc-200">React, Vite, Tailwind CSS, Docker, n8n, Git, Render, Vercel</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 lg:p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
+                    <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
+                      <Database className="w-5 h-5 text-emerald-400" />
+                      Experience
+                    </h2>
+                    <div className="space-y-4 text-sm 2xl:text-base">
+                      <div>
+                        <div className="font-medium text-zinc-100">Software Engineer — Straive</div>
+                        <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Data Collection &amp; Conversion Engineering</div>
+                        <p className="text-zinc-400 text-xs 2xl:text-sm leading-relaxed">
+                          Develop and maintain automated extraction pipelines, Perl/Python parsing scripts, XSLT transformations, and Linux workflows for structured enterprise datasets.
+                        </p>
+                      </div>
+                      <div>
+                        <div className="font-medium text-zinc-100">Junior Developer (Contractor) — Panoptik Global</div>
+                        <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Full-Stack &amp; AI-Assisted Internal Tools</div>
+                        <p className="text-zinc-400 text-xs 2xl:text-sm leading-relaxed">
+                          Built and maintained internal web applications for AMS Internal Solutions using React and Flask.
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </section>
+            </div>
           </div>
         )}
 
@@ -280,7 +297,7 @@ export default function App() {
         )}
 
         {activeTab === 'certs' && (
-          <div className="w-full px-6 sm:px-10 lg:px-16 2xl:px-24 py-12 lg:py-16 space-y-8">
+          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-12 lg:py-16 space-y-8">
             <div className="space-y-2">
               <h2 className="text-2xl lg:text-4xl font-bold text-zinc-100 flex items-center gap-3">
                 <Code2 className="w-6 h-6 lg:w-8 lg:h-8 text-emerald-400" />
