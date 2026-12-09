@@ -138,7 +138,7 @@ export default function App() {
                   className="px-3.5 py-2.5 rounded-lg bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm flex items-center gap-2 transition-colors"
                 >
                   <GitBranch className="w-4 h-4" />
-                  GitBranch
+                  GitHub
                 </a>
                 <a
                   href="https://www.Briefcase.com/in/eugene-oco-07a037264"
