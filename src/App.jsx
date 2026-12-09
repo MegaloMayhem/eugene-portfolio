@@ -258,26 +258,27 @@ export default function App() {
 
                   <div className="p-5 lg:p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 space-y-4">
                     <h2 className="text-lg 2xl:text-xl font-semibold text-zinc-100 flex items-center gap-2.5">
-                      <Database className="w-5 h-5 text-emerald-400" />
-                      Experience
-                    </h2>
-                    <div className="space-y-4 text-sm 2xl:text-base">
-                      <div>
-                        <div className="font-medium text-zinc-100">Software Engineer — Straive</div>
-                        <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Data Collection &amp; Conversion Engineering</div>
-                        <p className="text-zinc-400 text-xs 2xl:text-sm leading-relaxed">
-                          Develop and maintain automated extraction pipelines, Perl/Python parsing scripts, XSLT transformations, and Linux workflows for structured enterprise datasets.
-                        </p>
-                      </div>
-                      <div>
-                        <div className="font-medium text-zinc-100">Junior Developer (Contractor) — Panoptik Global</div>
-                        <div className="text-xs 2xl:text-sm text-zinc-400 mb-1">Full-Stack &amp; AI-Assisted Internal Tools</div>
-                        <p className="text-zinc-400 text-xs 2xl:text-sm leading-relaxed">
-                          Built and maintained internal web applications for AMS Internal Solutions using React and Flask.
-                        </p>
-                      </div>
-                    </div>
+                                        <Database className="w-5 h-5 text-emerald-400" />
+                  Experience
+                </h2>
+                <div className="space-y-4 text-sm lg:text-base">
+                  <div>
+                    <div className="font-medium text-zinc-100">Software Engineer — Straive (SPI Global)</div>
+                    <div className="text-xs lg:text-sm text-zinc-400 mb-1">Oct 2024 – Present</div>
+                    <p className="text-zinc-400 text-xs lg:text-sm leading-relaxed">
+                      Develop and maintain Perl and Python extraction/transformation scripts for XSLT, XML, and structured client datasets within Linux server environments.
+                    </p>
                   </div>
+                  <div>
+                    <div className="font-medium text-zinc-100">Software Developer Intern — Toyota Marilao</div>
+                    <div className="text-xs lg:text-sm text-zinc-400 mb-1">Feb 2024 – May 2024</div>
+                    <p className="text-zinc-400 text-xs lg:text-sm leading-relaxed">
+                      Built a PHP service department system (BP EJCB) and an MIS inventory tracking system, alongside IT infrastructure troubleshooting.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
                 </div>
               </div>
             </div>
@@ -335,4 +336,5 @@ export default function App() {
     </div>
   );
 }
+
 
