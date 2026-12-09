@@ -7,7 +7,7 @@ import {
   GitBranch,
   Briefcase,
   Mail,
-  ExternalLink,
+  ArrowRight,
   Cpu,
   Database,
   Workflow,
@@ -177,7 +177,11 @@ export default function App() {
                 </div>
               </section>
 
-              <div className="xl:col-span-7 space-y-3.5 2xl:space-y-4">
+              <div className="xl:col-span-7 space-y-3 2xl:space-y-3.5">
+                <div className="px-4 py-2 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-xs 2xl:text-sm text-zinc-300 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span>Note: Clicking <strong className="text-emerald-300 font-medium">Try live demo</strong> switches tabs right inside this site—no external redirects.</span>
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 2xl:gap-4">
                   <div className="p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-2.5">
                     <div className="space-y-1.5">
@@ -194,7 +198,7 @@ export default function App() {
                       onClick={() => setActiveTab('docuforge')}
                       className="text-xs lg:text-sm font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-1"
                     >
-                      Try live demo <ExternalLink className="w-3.5 h-3.5" />
+                      Try live demo <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
@@ -213,7 +217,7 @@ export default function App() {
                       onClick={() => setActiveTab('reservibe')}
                       className="text-xs lg:text-sm font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-1"
                     >
-                      Try live demo <ExternalLink className="w-3.5 h-3.5" />
+                      Try live demo <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -388,3 +392,4 @@ export default function App() {
     </div>
   );
 }
+
