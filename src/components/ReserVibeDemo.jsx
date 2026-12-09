@@ -442,7 +442,7 @@ export default function ReserVibeDemo() {
                 {dbDiffs.length > 0 && (
                   <div className="mb-2.5 p-2 rounded bg-emerald-500/10 border border-emerald-500/30 font-mono text-[11px] text-emerald-200">
                     <span className="font-bold text-emerald-400">SQL COMMIT ({dbDiffs[0].table}):</span>{' '}
-                    {JSON.stringify(dbDiffs[0].before)} → {JSON.stringify(dbDiffs[0].after)}</span>
+                    <span>{JSON.stringify(dbDiffs[0].before)} → {JSON.stringify(dbDiffs[0].after)}</span>
                   </div>
                 )}
 
