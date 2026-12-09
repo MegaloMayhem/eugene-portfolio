@@ -152,7 +152,7 @@ export default function DocuForgeDemo() {
           <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
             <span className="text-cyan-400">DocuForge</span> AI
           </h1>
-          <p className="text-xs text-slate-400 mt-1">Enterprise Compliance & Redaction Engine â€¢ Max 5 Pages / 3,000 Words (Portfolio demo only)</p>
+          <p className="text-xs text-slate-400 mt-1">Enterprise Compliance & Redaction Engine • Max 5 Pages / 3,000 Words (Portfolio demo only)</p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -183,9 +183,9 @@ export default function DocuForgeDemo() {
       </header>
 
       {/* Split-Screen Workspace */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6 w-full min-h-0">
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 w-full min-h-0 lg:overflow-hidden">
         {/* Left Panel: Document View */}
-        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl lg:h-full min-h-[380px]">
+        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl lg:h-full min-h-0">
           <div className="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" /> Source Document View
@@ -198,13 +198,13 @@ export default function DocuForgeDemo() {
               {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : "Run Compliance Audit"}
             </button>
           </div>
-          <div className="flex-1 p-4">
+          <div className="flex-1 p-4 min-h-0 overflow-y-auto">
             {renderHighlightedDocument()}
           </div>
         </section>
 
         {/* Right Panel: Audit Logs & Output */}
-        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl lg:h-full min-h-[380px]">
+        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl lg:h-full min-h-0">
           <div className="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-amber-400" /> Compliance & Structured Extraction
@@ -334,3 +334,4 @@ export default function DocuForgeDemo() {
     </div>
   );
 }
+
