@@ -62,7 +62,7 @@ export default function App() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab !== 'certs' ? 'lg:h-screen lg:overflow-hidden' : ''}`}>
+    <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab !== 'certs' ? 'xl:h-screen xl:overflow-hidden' : ''}`}>
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
         <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 h-16 lg:h-18 2xl:h-20 flex items-center justify-between gap-4">
           <button
@@ -134,7 +134,7 @@ export default function App() {
                   Specializing in automated data extraction, structured XML/JSON transformation, and reliable LLM systems. Currently developing client data pipelines at Straive while shipping full-stack Applied AI systems backed by FastAPI, Groq, and React.
                 </p>
 
-                <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 2xl:gap-2.5 pt-1">
+                <div className="flex flex-wrap 2xl:flex-nowrap items-center gap-2 2xl:gap-2.5 pt-1">
                   <button
                     onClick={() => setActiveTab('docuforge')}
                     className="px-3.5 py-2.5 2xl:px-4 2xl:py-2.5 rounded-xl whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm 2xl:text-base transition-colors flex items-center gap-2"
