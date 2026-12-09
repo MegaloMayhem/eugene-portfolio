@@ -47,6 +47,13 @@ const CERTIFICATIONS = [
     focus: 'LLM orchestration chains, Retrieval-Augmented Generation (RAG), vector embeddings, and tool-calling agents',
     image: '/certs/langchain-bootcamp.jpg',
     status: 'Verified'
+  },
+  {
+    title: 'Certificate of Achievement — Engineering Excellence',
+    issuer: 'Straive (SPI Global)',
+    focus: 'Recognized for high-impact data extraction, XML/XSLT transformation automation, and production delivery',
+    image: '/certs/straive-award.jpg',
+    status: 'Award'
   }
 ];
 
@@ -303,7 +310,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.title}
@@ -385,3 +392,4 @@ export default function App() {
     </div>
   );
 }
+
