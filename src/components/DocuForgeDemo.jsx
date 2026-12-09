@@ -145,7 +145,7 @@ export default function DocuForgeDemo() {
   };
 
   return (
-    <div className="flex-1 h-full min-h-0 overflow-hidden w-full bg-zinc-950 text-slate-100 flex flex-col px-6 sm:px-10 lg:px-14 2xl:px-20 py-4">
+    <div className="h-[calc(100vh-4.5rem)] 2xl:h-[calc(100vh-5rem)] min-h-[540px] overflow-hidden w-full bg-zinc-950 text-slate-100 flex flex-col px-6 sm:px-10 lg:px-14 2xl:px-20 py-4">
       {/* Header */}
       <header className="flex flex-wrap justify-between items-center gap-4 pb-4 border-b border-slate-800 w-full">
         <div>
@@ -334,6 +334,7 @@ export default function DocuForgeDemo() {
     </div>
   );
 }
+
 
 
 
