@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import {
   Terminal,
   FileSearch,
@@ -179,10 +179,6 @@ export default function App() {
               </section>
 
               <div className="xl:col-span-7 space-y-3 2xl:space-y-3.5">
-                <div className="px-4 py-2 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-xs 2xl:text-sm text-zinc-300 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-                  <span>Note: Clicking <strong className="text-emerald-300 font-medium">Try live demo</strong> switches tabs right inside this site—no external redirects. New here? <button onClick={() => setShowHrGuide(true)} className="text-emerald-300 underline hover:text-emerald-200 font-medium cursor-pointer">Open the 30-second HR Quick Guide</button>.</span>
-                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 2xl:gap-4">
                   <div className="p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-2.5">
                     <div className="space-y-1.5">
