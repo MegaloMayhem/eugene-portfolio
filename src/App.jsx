@@ -134,7 +134,7 @@ export default function App() {
                   Specializing in automated data extraction, structured XML/JSON transformation, and reliable LLM systems. Currently developing client data pipelines at Straive while shipping full-stack Applied AI systems backed by FastAPI, Groq, and React.
                 </p>
 
-                <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 2xl:gap-2.5 pt-1">
+                <div className="flex flex-wrap 2xl:flex-nowrap items-center gap-2 2xl:gap-2.5 pt-1">
                   <button
                     onClick={() => setActiveTab('docuforge')}
                     className="px-3 py-2 2xl:px-4 2xl:py-2.5 rounded-xl whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs 2xl:text-sm transition-colors flex items-center gap-2"
@@ -392,5 +392,6 @@ export default function App() {
     </div>
   );
 }
+
 
 

@@ -183,9 +183,9 @@ export default function DocuForgeDemo() {
       </header>
 
       {/* Split-Screen Workspace */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-2 xl:grid-rows-[minmax(0,1fr)] gap-6 mt-4 w-full min-h-0 xl:overflow-hidden">
+      <main className="flex-1 flex flex-col lg:flex-row gap-6 mt-4 w-full min-h-0 overflow-hidden">
         {/* Left Panel: Document View */}
-        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-[420px] xl:min-h-0 xl:h-full">
+        <section className="flex-1 flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-0 h-full">
           <div className="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" /> Source Document View
@@ -204,7 +204,7 @@ export default function DocuForgeDemo() {
         </section>
 
         {/* Right Panel: Audit Logs & Output */}
-        <section className="flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-[420px] xl:min-h-0 xl:h-full">
+        <section className="flex-1 flex flex-col bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-xl min-h-0 h-full">
           <div className="px-4 py-3 bg-slate-900/80 border-b border-slate-800 flex justify-between items-center">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 text-amber-400" /> Compliance & Structured Extraction
@@ -334,5 +334,6 @@ export default function DocuForgeDemo() {
     </div>
   );
 }
+
 
 
