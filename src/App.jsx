@@ -112,7 +112,7 @@ export default function App() {
         {activeTab === 'overview' && (
           <div className="w-full flex-1 px-6 sm:px-10 lg:px-14 2xl:px-20 py-5 lg:py-6 flex items-center">
             <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 2xl:gap-14 items-center">
-              <section className="xl:col-span-5 space-y-4 2xl:space-y-5">
+              <section className="xl:col-span-5 min-w-0 space-y-4 2xl:space-y-5">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs sm:text-sm font-mono">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   Open to Software &amp; Applied AI Engineering Roles
@@ -134,17 +134,17 @@ export default function App() {
                   Specializing in automated data extraction, structured XML/JSON transformation, and reliable LLM systems. Currently developing client data pipelines at Straive while shipping full-stack Applied AI systems backed by FastAPI, Groq, and React.
                 </p>
 
-                <div className="flex flex-wrap 2xl:flex-nowrap items-center gap-2 2xl:gap-2.5 pt-1">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     onClick={() => setActiveTab('docuforge')}
-                    className="px-3 py-2 2xl:px-4 2xl:py-2.5 rounded-xl whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs 2xl:text-sm transition-colors flex items-center gap-2"
+                    className="px-3.5 py-2 rounded-xl whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs 2xl:text-sm transition-colors flex items-center gap-2"
                   >
                     <FileSearch className="w-4 h-4" />
                     Launch DocuForge Demo
                   </button>
                   <button
                     onClick={() => setActiveTab('reservibe')}
-                    className="px-3 py-2 2xl:px-4 2xl:py-2.5 rounded-xl whitespace-nowrap bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-medium text-xs 2xl:text-sm transition-colors flex items-center gap-2"
+                    className="px-3.5 py-2 rounded-xl whitespace-nowrap bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-medium text-xs 2xl:text-sm transition-colors flex items-center gap-2"
                   >
                     <Bot className="w-4 h-4 text-emerald-400" />
                     Launch ReserVibe Agent
@@ -153,7 +153,7 @@ export default function App() {
                     href="https://github.com/MegaloMayhem"
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2.5 py-2 2xl:px-3.5 2xl:py-2.5 rounded-xl whitespace-nowrap bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs 2xl:text-sm flex items-center gap-2 transition-colors"
+                    className="px-3 py-2 rounded-xl whitespace-nowrap bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs 2xl:text-sm flex items-center gap-2 transition-colors"
                   >
                     <GitBranch className="w-4 h-4" />
                     GitHub
@@ -162,14 +162,14 @@ export default function App() {
                     href="https://www.linkedin.com/in/eugene-oco-07a037264/"
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2.5 py-2 2xl:px-3.5 2xl:py-2.5 rounded-xl whitespace-nowrap bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs 2xl:text-sm flex items-center gap-2 transition-colors"
+                    className="px-3 py-2 rounded-xl whitespace-nowrap bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs 2xl:text-sm flex items-center gap-2 transition-colors"
                   >
                     <Briefcase className="w-4 h-4" />
                     LinkedIn
                   </a>
                   <a
                     href="mailto:carloseugeneoco@gmail.com"
-                    className="px-2.5 py-2 2xl:px-3.5 2xl:py-2.5 rounded-xl whitespace-nowrap bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs 2xl:text-sm flex items-center gap-2 transition-colors"
+                    className="px-3 py-2 rounded-xl whitespace-nowrap bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-xs 2xl:text-sm flex items-center gap-2 transition-colors"
                   >
                     <Mail className="w-4 h-4" />
                     Email
@@ -392,6 +392,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
