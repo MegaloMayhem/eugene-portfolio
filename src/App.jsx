@@ -132,7 +132,7 @@ export default function App() {
                   Launch ReserVibe Agent
                 </button>
                 <a
-                  href="https://GitBranch.com/MegaloMayhem"
+                  href="https://github.com/MegaloMayhem"
                   target="_blank"
                   rel="noreferrer"
                   className="px-3.5 py-2.5 rounded-lg bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm flex items-center gap-2 transition-colors"
@@ -141,7 +141,7 @@ export default function App() {
                   GitHub
                 </a>
                 <a
-                  href="https://www.Briefcase.com/in/eugene-oco-07a037264"
+                  href="https://www.linkedin.com/in/eugene-oco-07a037264"
                   target="_blank"
                   rel="noreferrer"
                   className="px-3.5 py-2.5 rounded-lg bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 border border-zinc-800 text-sm flex items-center gap-2 transition-colors"
