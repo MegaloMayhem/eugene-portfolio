@@ -12,7 +12,9 @@ import {
   Database,
   Workflow,
   Code2,
-  CheckCircle2
+  CheckCircle2,
+  ZoomIn,
+  X
 } from 'lucide-react';
 import DocuForgeDemo from './components/DocuForgeDemo';
 import ReserVibeDemo from './components/ReserVibeDemo';
@@ -27,32 +29,30 @@ const TABS = [
 const CERTIFICATIONS = [
   {
     title: 'Generative AI with Large Language Models',
-    issuer: 'DeepLearning.AI / Coursera',
-    focus: 'LLM lifecycle, prompt engineering, RLHF, fine-tuning, and inference optimization',
-    status: 'Completed'
+    issuer: 'DeepLearning.AI & AWS (Coursera)',
+    focus: 'LLM lifecycle, prompt engineering, RLHF, PEFT (LoRA/QLoRA), fine-tuning, and inference optimization',
+    image: '/certs/genai-llm.jpg',
+    status: 'Verified'
   },
   {
-    title: 'LangChain & Retrieval-Augmented Generation (RAG)',
-    issuer: 'Applied AI Engineering Track',
-    focus: 'Vector embeddings, semantic search pipelines, document chunking, and tool-calling chains',
-    status: 'Completed'
+    title: 'Machine Learning in Production',
+    issuer: 'DeepLearning.AI (Coursera)',
+    focus: 'End-to-end ML lifecycle, deployment pipelines, data drift monitoring, and production MLOps workflows',
+    image: '/certs/mlops.jpg',
+    status: 'Verified'
   },
   {
-    title: 'FastAPI & Modern Python Backend Engineering',
-    issuer: 'Backend Architecture Track',
-    focus: 'Async REST APIs, Pydantic v2 validation, SQLite/SQL workflows, and Swagger/OpenAPI',
-    status: 'Completed'
-  },
-  {
-    title: 'Machine Learning in Production & Docker',
-    issuer: 'MLOps & Deployment Track',
-    focus: 'Containerized services, n8n workflow automation, webhook tunneling, and cloud deployment',
-    status: 'Completed'
+    title: 'LangChain with Python Bootcamp',
+    issuer: 'Udemy',
+    focus: 'LLM orchestration chains, Retrieval-Augmented Generation (RAG), vector embeddings, and tool-calling agents',
+    image: '/certs/langchain-bootcamp.jpg',
+    status: 'Verified'
   }
 ];
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [selectedCert, setSelectedCert] = useState(null);
 
   return (
     <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col">
@@ -292,37 +292,92 @@ export default function App() {
         )}
 
         {activeTab === 'certs' && (
-          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-12 lg:py-16 space-y-8">
+          <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 py-10 lg:py-14 space-y-8">
             <div className="space-y-2">
               <h2 className="text-2xl lg:text-4xl font-bold text-zinc-100 flex items-center gap-3">
                 <Code2 className="w-6 h-6 lg:w-8 lg:h-8 text-emerald-400" />
                 Certifications &amp; Technical Coursework
               </h2>
               <p className="text-sm lg:text-lg text-zinc-400">
-                Completed specialization tracks across Generative AI, LLM application engineering, and production Python APIs.
+                Verified credentials across Generative AI, LLM application engineering, and production MLOps. Click any certificate to inspect full-size.
               </p>
             </div>
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+            <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               {CERTIFICATIONS.map((cert) => (
                 <div
                   key={cert.title}
-                  className="p-7 lg:p-9 rounded-2xl bg-zinc-900/60 border border-zinc-800 space-y-3"
+                  onClick={() => setSelectedCert(cert)}
+                  className="group cursor-pointer rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/50 transition-all overflow-hidden flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs lg:text-sm font-mono text-emerald-400">{cert.issuer}</span>
-                    <span className="inline-flex items-center gap-1.5 text-xs lg:text-sm text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      {cert.status}
-                    </span>
+                  <div>
+                    <div className="relative aspect-[16/11] w-full bg-zinc-950 overflow-hidden border-b border-zinc-800">
+                      <img
+                        src={cert.image}
+                        alt={cert.title}
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                      <div className="absolute inset-0 bg-zinc-950/0 group-hover:bg-zinc-950/35 transition-colors flex items-center justify-center">
+                        <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-950/90 text-emerald-300 text-xs font-medium border border-emerald-500/40">
+                          <ZoomIn className="w-3.5 h-3.5" />
+                          View Certificate
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-6 lg:p-7 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs lg:text-sm font-mono text-emerald-400">{cert.issuer}</span>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          {cert.status}
+                        </span>
+                      </div>
+                      <h3 className="font-semibold text-zinc-100 text-lg lg:text-xl group-hover:text-emerald-300 transition-colors">
+                        {cert.title}
+                      </h3>
+                      <p className="text-xs lg:text-sm text-zinc-400 leading-relaxed">{cert.focus}</p>
+                    </div>
                   </div>
-                  <h3 className="font-semibold text-zinc-100 text-lg lg:text-2xl">{cert.title}</h3>
-                  <p className="text-xs lg:text-base text-zinc-400 leading-relaxed">{cert.focus}</p>
                 </div>
               ))}
             </div>
           </div>
         )}
       </main>
+
+      {selectedCert && (
+        <div
+          onClick={() => setSelectedCert(null)}
+          className="fixed inset-0 z-50 bg-zinc-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-5xl w-full bg-zinc-900 border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl"
+          >
+            <div className="flex items-center justify-between px-5 py-3.5 border-b border-zinc-800">
+              <div>
+                <h3 className="font-semibold text-zinc-100 text-sm sm:text-base">{selectedCert.title}</h3>
+                <p className="text-xs text-emerald-400 font-mono">{selectedCert.issuer}</p>
+              </div>
+              <button
+                onClick={() => setSelectedCert(null)}
+                className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800 transition-colors"
+                aria-label="Close certificate preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="bg-zinc-950 p-3 sm:p-6 flex items-center justify-center max-h-[82vh] overflow-auto">
+              <img
+                src={selectedCert.image}
+                alt={selectedCert.title}
+                className="max-h-[75vh] w-auto rounded-lg shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       <footer className="w-full border-t border-zinc-900 py-3.5 px-6 text-center text-xs lg:text-sm text-zinc-500">
         Carlos Eugene Oco • Built with React, Tailwind CSS, FastAPI &amp; Groq
