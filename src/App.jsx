@@ -65,23 +65,24 @@ export default function App() {
   return (
     <div className={`min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col ${activeTab !== 'certs' ? 'xl:h-screen xl:overflow-hidden' : ''}`}>
       <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
-        <div className="w-full px-6 sm:px-10 lg:px-14 2xl:px-20 h-16 lg:h-18 2xl:h-20 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-10 lg:px-14 2xl:px-20 h-14 sm:h-16 lg:h-18 2xl:h-20 flex items-center justify-between gap-3 sm:gap-4">
           <button
             onClick={() => setActiveTab('overview')}
-            className="flex items-center gap-3 text-left group"
+            className="flex shrink-0 items-center gap-2.5 sm:gap-3 text-left group"
           >
-            <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm lg:text-base">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-xs sm:text-sm lg:text-base">
               EO
             </div>
-            <div>
-              <div className="font-semibold text-sm lg:text-base text-zinc-100 group-hover:text-emerald-400 transition-colors">
-                Carlos Eugene Oco
+            <div className="leading-tight">
+              <div className="whitespace-nowrap font-semibold text-sm lg:text-base text-zinc-100 group-hover:text-emerald-400 transition-colors">
+                <span className="sm:hidden">Eugene Oco</span>
+                <span className="hidden sm:inline">Carlos Eugene Oco</span>
               </div>
-              <div className="text-xs text-zinc-400">Software &amp; Applied AI Engineer</div>
+              <div className="hidden sm:block text-xs text-zinc-400">Software &amp; Applied AI Engineer</div>
             </div>
           </button>
 
-          <nav className="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto py-1">
+          <nav className="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -89,13 +90,13 @@ export default function App() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-2 px-3.5 py-2 lg:px-4 lg:py-2 rounded-xl text-xs sm:text-sm lg:text-base font-medium transition-all whitespace-nowrap ${
+                  className={`flex shrink-0 items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 lg:px-4 lg:py-2 rounded-xl text-xs sm:text-sm lg:text-base font-medium transition-all whitespace-nowrap ${
                     isActive
                       ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
                       : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 border border-transparent'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>{tab.label}</span>
                   {tab.badge && (
                     <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-zinc-900 text-emerald-400 border border-zinc-800">
@@ -499,8 +500,3 @@ export default function App() {
     </div>
   );
 }
-
-
-
-
-
