@@ -138,16 +138,16 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     onClick={() => setActiveTab('docuforge')}
-                    className="px-3.5 py-2 rounded-xl whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs 2xl:text-sm transition-colors flex items-center gap-2"
+                    className="group cursor-pointer px-3.5 py-2 rounded-xl whitespace-nowrap bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-xs 2xl:text-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_25px_-6px_rgba(16,185,129,0.45)] active:translate-y-0 flex items-center gap-2"
                   >
-                    <FileSearch className="w-4 h-4" />
+                    <FileSearch className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
                     Launch DocuForge Demo
                   </button>
                   <button
                     onClick={() => setActiveTab('reservibe')}
-                    className="px-3.5 py-2 rounded-xl whitespace-nowrap bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 font-medium text-xs 2xl:text-sm transition-colors flex items-center gap-2"
+                    className="group cursor-pointer px-3.5 py-2 rounded-xl whitespace-nowrap bg-zinc-900 hover:bg-zinc-800 text-zinc-100 border border-zinc-700 hover:border-emerald-500/50 font-medium text-xs 2xl:text-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_10px_25px_-6px_rgba(16,185,129,0.25)] active:translate-y-0 flex items-center gap-2"
                   >
-                    <Bot className="w-4 h-4 text-emerald-400" />
+                    <Bot className="w-4 h-4 text-emerald-400 transition-transform duration-300 group-hover:scale-110" />
                     Launch ReserVibe Agent
                   </button>
                   <a
