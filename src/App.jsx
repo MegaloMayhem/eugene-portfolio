@@ -180,42 +180,52 @@ export default function App() {
 
               <div className="xl:col-span-7 space-y-3 2xl:space-y-3.5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 2xl:gap-4">
-                  <div className="p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-2.5">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveTab('docuforge')}
+                    onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setActiveTab('docuforge')}
+                    className="group relative cursor-pointer p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-emerald-500/50 hover:bg-zinc-900/90 hover:shadow-[0_14px_30px_-10px_rgba(16,185,129,0.22)] active:translate-y-0 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] 2xl:text-xs font-mono text-emerald-400">LIVE INTERACTIVE DEMO</span>
-                        <FileSearch className="w-4 h-4 text-zinc-400" />
+                        <div className="flex items-center gap-2">
+                          <span className="opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-medium text-emerald-300">
+                            Try me <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5" />
+                          </span>
+                          <FileSearch className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 transition-colors duration-300" />
+                        </div>
                       </div>
-                      <h3 className="text-lg 2xl:text-xl font-semibold text-zinc-100">DocuForge AI</h3>
+                      <h3 className="text-lg 2xl:text-xl font-semibold text-zinc-100 group-hover:text-white transition-colors">DocuForge AI</h3>
                       <p className="text-xs lg:text-sm 2xl:text-base text-zinc-400 leading-relaxed">
                         Document ingestion, PII redaction, and schema-validated JSON/XML extraction combining deterministic parsing with LLM auditing.
                       </p>
                     </div>
-                    <button
-                      onClick={() => setActiveTab('docuforge')}
-                      className="text-xs lg:text-sm font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-1"
-                    >
-                      Try live demo <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
                   </div>
 
-                  <div className="p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 hover:border-emerald-500/40 transition-colors flex flex-col justify-between space-y-2.5">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveTab('reservibe')}
+                    onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setActiveTab('reservibe')}
+                    className="group relative cursor-pointer p-4 2xl:p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-emerald-500/50 hover:bg-zinc-900/90 hover:shadow-[0_14px_30px_-10px_rgba(16,185,129,0.22)] active:translate-y-0 flex flex-col justify-between"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] 2xl:text-xs font-mono text-emerald-400">LIVE REACT AGENT</span>
-                        <Bot className="w-4 h-4 text-zinc-400" />
+                        <div className="flex items-center gap-2">
+                          <span className="opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-medium text-emerald-300">
+                            Try me <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5" />
+                          </span>
+                          <Bot className="w-4 h-4 text-zinc-400 group-hover:text-emerald-400 transition-colors duration-300" />
+                        </div>
                       </div>
-                      <h3 className="text-lg 2xl:text-xl font-semibold text-zinc-100">ReserVibe AI</h3>
+                      <h3 className="text-lg 2xl:text-xl font-semibold text-zinc-100 group-hover:text-white transition-colors">ReserVibe AI</h3>
                       <p className="text-xs lg:text-sm 2xl:text-base text-zinc-400 leading-relaxed">
                         Autonomous transactional support agent using a ReAct loop, FastAPI, SQLite ACID guardrails, and Groq tool-calling.
                       </p>
                     </div>
-                    <button
-                      onClick={() => setActiveTab('reservibe')}
-                      className="text-xs lg:text-sm font-medium text-emerald-400 hover:text-emerald-300 inline-flex items-center gap-1.5 pt-1"
-                    >
-                      Try live demo <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
                   </div>
                 </div>
 
